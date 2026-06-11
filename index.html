@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Central Aqiqah & Umroh - Paket Lengkap & Terpercaya</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FEFCF5;
+            color: #1E2A2F;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .logo, .hero-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2B7A4B, #C5934C);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #2C3E2B;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #C5934C;
+        }
+
+        .btn-outline {
+            border: 1.5px solid #C5934C;
+            background: transparent;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #C5934C;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: #C5934C;
+            color: white;
+        }
+
+        /* ========== TOMBOL HAMBURGER FIXED (IKUT SCROLL) ========== */
+        .hamburger-fixed {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: white;
+            border: none;
+            z-index: 1003;
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .hamburger-fixed span {
+            width: 28px;
+            height: 3px;
+            background-color: #2B7A4B;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        /* Sidebar Menu Mobile (Muncul dari kiri) */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: -280px;
+            width: 280px;
+            height: 100%;
+            background: white;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+            z-index: 1001;
+            transition: left 0.3s ease;
+            padding: 80px 24px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .mobile-menu.open {
+            left: 0;
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #2C3E2B;
+            padding: 10px 0;
+            border-bottom: 1px solid #F0E6D8;
+            transition: 0.2s;
+        }
+
+        .mobile-menu a:hover {
+            color: #C5934C;
+            padding-left: 8px;
+        }
+
+        /* Overlay saat menu terbuka */
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: none;
+        }
+
+        .menu-overlay.active {
+            display: block;
+        }
+
+        /* Hero */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            padding: 40px 0 60px;
+            text-align: center;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .hero-badge {
+            background: #E9F3E6;
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #2B7A4B;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            line-height: 1.2;
+            color: #1E3A2F;
+            margin-bottom: 20px;
+        }
+
+        .hero-title span {
+            color: #C5934C;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: #4A5B52;
+            max-width: 500px;
+            margin: 0 auto 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: #2B7A4B;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #1F5E3A;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid #2B7A4B;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #2B7A4B;
+            cursor: pointer;
+        }
+
+        .hero-image {
+            flex: 1;
+            background: linear-gradient(145deg, #E0EED9, #F5EFE2);
+            border-radius: 60% 40% 50% 50%;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .hero-image i {
+            font-size: 8rem;
+            color: #B48C48;
+            opacity: 0.7;
+        }
+
+        /* section header */
+        .section-header {
+            text-align: center;
+            margin: 60px 0 40px;
+        }
+
+        .section-header h2 {
+            font-size: 2.4rem;
+            color: #1E3A2F;
+        }
+
+        .section-header p {
+            color: #5F7368;
+            max-width: 600px;
+            margin: 12px auto 0;
+        }
+
+        /* Aqiqah Packages Detail */
+        .aqiqah-detail-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .package-detail-card {
+            background: white;
+            border-radius: 32px;
+            flex: 1;
+            min-width: 280px;
+            padding: 28px 24px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid #F0E6D8;
+            transition: all 0.2s;
+            text-align: left;
+        }
+
+        .package-detail-card:hover {
+            transform: translateY(-6px);
+            border-color: #C5934C;
+        }
+
+        .package-detail-card h3 {
+            font-size: 1.8rem;
+            color: #C5934C;
+            border-bottom: 2px solid #EADDBB;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .package-price {
+            font-weight: 800;
+            font-size: 1.6rem;
+            color: #2B7A4B;
+            margin: 15px 0;
+        }
+
+        .menu-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .menu-list li {
+            padding: 6px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .menu-list i {
+            color: #C5934C;
+            width: 24px;
+        }
+
+        .btn-order {
+            width: 100%;
+            margin-top: 20px;
+            background: #F0EBDF;
+            border: none;
+            padding: 12px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-order:hover {
+            background: #2B7A4B;
+            color: white;
+        }
+
+        /* Jadwal Umroh Table */
+        .schedule-table-wrapper {
+            background: white;
+            border-radius: 32px;
+            overflow-x: auto;
+            margin: 40px 0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+            border: 1px solid #EDE5D6;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .schedule-table th,
+        .schedule-table td {
+            padding: 18px 16px;
+            text-align: left;
+            border-bottom: 1px solid #F0E9DE;
+        }
+
+        .schedule-table th {
+            background-color: #F9F6EE;
+            font-weight: 700;
+            color: #2B5E42;
+        }
+
+        .badge-date {
+            background: #E9F3E6;
+            color: #2B7A4B;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        .btn-schedule {
+            background: #C5934C20;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 30px;
+            color: #C5934C;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-schedule:hover {
+            background: #C5934C;
+            color: white;
+        }
+
+        /* Testimoni */
+        .testimoni-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .testi-card {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            flex: 1;
+            min-width: 260px;
+            border: 1px solid #F0E6D8;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.02);
+        }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(120deg, #1E3A2F, #2B5E42);
+            border-radius: 48px;
+            padding: 50px 40px;
+            text-align: center;
+            margin: 60px 0;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: #1C2F28;
+            color: #DCD7CA;
+            padding: 50px 0 30px;
+            border-radius: 40px 40px 0 0;
+        }
+
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .social-icons i {
+            font-size: 1.4rem;
+            margin-right: 16px;
+            cursor: pointer;
+        }
+
+        /* WhatsApp float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #25D366;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+            z-index: 99;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.07);
+            background: #1DA15B;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 800px) {
+            .navbar {
+                justify-content: center;
+            }
+
+            .hero-title {
+                font-size: 2.3rem;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .schedule-table th,
+            .schedule-table td {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+
+            /* Sembunyikan nav-links desktop & tombol outline di mobile */
+            .nav-links {
+                display: none;
+            }
+
+            .btn-outline {
+                display: none;
+            }
+
+            /* Tampilkan hamburger fixed */
+            .hamburger-fixed {
+                display: flex;
+            }
+
+            /* Logo di mobile */
+            .logo {
+                font-size: 1.4rem;
+                text-align: center;
+                width: 100%;
+            }
+        }
+
+        /* Tampilan desktop lebih dari 800px: hamburger disembunyikan */
+        @media (min-width: 801px) {
+            .hamburger-fixed {
+                display: none;
+            }
+            .mobile-menu {
+                display: none;
+            }
+            .menu-overlay {
+                display: none;
+            }
+        }
+
+        button {
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Tombol WhatsApp mengarah ke nomor Anda -->
+<a href="https://wa.me/6283891303037?text=Assalamualaikum%20Saya%20tertarik%20dengan%20layanan%20Aqiqah%20dan%20Umroh.%20Mohon%20informasi%20lebih%20lengkap." class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Overlay untuk menutup menu saat klik di luar -->
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<!-- Mobile Sidebar Menu -->
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#" onclick="closeMenu(); scrollToTop(); return false;">🏠 Beranda</a>
+    <a href="#aqiqah-detail" onclick="closeMenu()">📦 Paket Aqiqah</a>
+    <a href="#jadwal-umroh" onclick="closeMenu()">🕋 Jadwal Umroh</a>
+    <a href="#testimoni" onclick="closeMenu()">💬 Testimoni</a>
+    <a href="#kontak" onclick="closeMenu()">📞 Kontak</a>
+    <a href="#alamat" onclick="closeMenu()">📍 Alamat</a>
+    <a href="#" onclick="closeMenu(); sendToWhatsApp('Halo, saya ingin konsultasi gratis terkait paket Aqiqah & Umroh dari Central Aqiqah.'); return false;">💬 Konsultasi Gratis</a>
+</div>
+
+<!-- ========== TOMBOL HAMBURGER FIXED (IKUT SCROLL) ========== -->
+<button class="hamburger-fixed" id="hamburgerBtn">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
+
+<div class="container">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Central <span>Aqiqah</span></div>
+        <ul class="nav-links">
+            <li><a href="#" class="active">Beranda</a></li>
+            <li><a href="#aqiqah-detail">Paket Aqiqah</a></li>
+            <li><a href="#jadwal-umroh">Jadwal Umroh</a></li>
+            <li><a href="#testimoni">Testimoni</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+        <button class="btn-outline" id="consultBtn">Konsultasi Gratis</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Terpercaya Sejak 2012 </div>
+            <h1 class="hero-title">Layanan Aqiqah & <span>Umroh</span> Terbaik</h1>
+            <p class="hero-desc">Paket aqiqah lengkap dengan pilihan menu super spesial, serta jadwal umroh terupdate. Konsultasi gratis & kemudahan booking.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" id="ctaAqiqah">Lihat Paket Aqiqah</button>
+                <button class="btn-secondary" id="ctaUmroh">Cek Jadwal Umroh</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <i class="fas fa-sheep"></i>
+            <p style="margin-top: 12px; font-weight: 500;">Layanan Aqiqah & Umroh Profesional</p>
+        </div>
+    </div>
+</div>
+
+<!-- PAKET AQIQAH A, B, C -->
+<div class="container" id="aqiqah-detail">
+    <div class="section-header">
+        <h2>📦 Paket Aqiqah Premium</h2>
+        <p>Pilih paket sesuai porsi & kebutuhan, semua sudah termasuk sate, gulai, dan pelengkap istimewa</p>
+    </div>
+    <div class="aqiqah-detail-grid">
+        <!-- Paket A -->
+        <div class="package-detail-card">
+            <h3>Paket A</h3>
+            <div class="package-price">Rp 2.450.000</div>
+            <p><strong>500 porsi</strong> | Kambing 1 ekor (2.5-3kg daging)</p>
+            <ul class="menu-list">
+                <li><i class="fas fa-utensils"></i> 250 tusuk Sate Bumbu Kacang</li>
+                <li><i class="fas fa-utensils"></i> 150 porsi Gulai Kambing</li>
+                <li><i class="fas fa-utensils"></i> Nasi putih + kentang balado pedas manis</li>
+                <li><i class="fas fa-leaf"></i> Sambal goreng hati & kentang</li>
+                <li><i class="fas fa-bottle-water"></i> Air mineral & box kemasan eksklusif</li>
+                <li><i class="fas fa-check-circle"></i> Free sertifikat aqiqah</li>
+            </ul>
+            <button class="btn-order" data-paket="Paket A (500 porsi, menu lengkap)">Pesan Paket A Sekarang</button>
+        </div>
+        <!-- Paket B -->
+        <div class="package-detail-card">
+            <h3>Paket B</h3>
+            <div class="package-price">Rp 3.250.000</div>
+            <p><strong>700 porsi</strong> | Kambing 1 ekor (3.5-4kg daging)</p>
+            <ul class="menu-list">
+                <li><i class="fas fa-utensils"></i> 350 tusuk Sate (bumbu kecap + kacang)</li>
+                <li><i class="fas fa-utensils"></i> 200 porsi Gulai spesial rempah</li>
+                <li><i class="fas fa-utensils"></i> Nasi uduk + acar kuning</li>
+                <li><i class="fas fa-egg"></i> Telur balado & tempe orek</li>
+                <li><i class="fas fa-gift"></i> Tambahan kue kering & fruit box</li>
+                <li><i class="fas fa-star"></i> Dekorasi sederhana + kartu ucapan</li>
+            </ul>
+            <button class="btn-order" data-paket="Paket B (700 porsi, menu spesial)">Pesan Paket B</button>
+        </div>
+        <!-- Paket C -->
+        <div class="package-detail-card">
+            <h3>Paket C</h3>
+            <div class="package-price">Rp 4.190.000</div>
+            <p><strong>1000 porsi</strong> | Kambing 2 ekor + bonus</p>
+            <ul class="menu-list">
+                <li><i class="fas fa-utensils"></i> 500 tusuk Sate Madura (2 rasa)</li>
+                <li><i class="fas fa-utensils"></i> 400 porsi Gulai kambing & sup tulang</li>
+                <li><i class="fas fa-rice"></i> Nasi kebuli + bistik sapi</li>
+                <li><i class="fas fa-cake-candles"></i> Paket lengkap: kentang mustofa, sambal ijo, kerupuk</li>
+                <li><i class="fas fa-truck"></i> Gratis ongkir radius 15km</li>
+                <li><i class="fas fa-hands-helping"></i> Doorprize & souvenir mini</li>
+            </ul>
+            <button class="btn-order" data-paket="Paket C (1000 porsi, menu premium lengkap)">Pesan Paket C</button>
+        </div>
+    </div>
+</div>
+
+<!-- JADWAL KEBERANGKATAN UMROH -->
+<div class="container" id="jadwal-umroh">
+    <div class="section-header">
+        <h2>🕋 Jadwal Keberangkatan Umroh Mendatang</h2>
+        <p>Segera daftar, kuota terbatas! Dapatkan fasilitas terbaik bersama pembimbing profesional</p>
+    </div>
+    <div class="schedule-table-wrapper">
+        <table class="schedule-table">
+            <thead>
+                <tr><th>Tanggal Keberangkatan</th><th>Paket Umroh</th><th>Durasi</th><th>Harga (Start from)</th><th>Kuota</th><th>Aksi</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="badge-date">15 Juni 2026</span></td><td>Umroh Silver Plus</td><td>12 Hari</td><td>Rp 27.900.000</td><td>Tersedia 12 kursi</td><td><button class="btn-schedule" data-jadwal="15 Juni 2026 - Silver Plus">Pesan Tiket</button></td></tr>
+                <tr><td><span class="badge-date">28 Juni 2026</span></td><td>Umroh Gold (Hotel Bintang 4)</td><td>14 Hari</td><td>Rp 33.500.000</td><td>Sisa 8 kursi</td><td><button class="btn-schedule" data-jadwal="28 Juni 2026 - Umroh Gold">Pesan Tiket</button></td></tr>
+                <tr><td><span class="badge-date">10 Juli 2026</span></td><td>Umroh Plus Dubai</td><td>16 Hari</td><td>Rp 41.900.000</td><td>Terbatas 5 kursi</td><td><button class="btn-schedule" data-jadwal="10 Juli 2026 - Umroh Plus Dubai">Pesan Tiket</button></td></tr>
+                <tr><td><span class="badge-date">25 Juli 2026</span></td><td>Umroh Hemat Ekonomi</td><td>10 Hari</td><td>Rp 24.500.000</td><td>Full (Waitlist)</td><td><button class="btn-schedule" data-jadwal="25 Juli 2026 - Waitlist">Daftar Antrian</button></td></tr>
+                <tr><td><span class="badge-date">05 Agustus 2026</span></td><td>Umroh VIP + Aqiqah Special</td><td>13 Hari</td><td>Rp 48.000.000</td><td>5 kursi</td><td><button class="btn-schedule" data-jadwal="05 Agustus 2026 - VIP Package">Booking VIP</button></td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- TESTIMONI -->
+<div class="container" id="testimoni">
+    <div class="section-header">
+        <h2>💬 Kisah Bahagia Mereka</h2>
+        <p>Kepercayaan keluarga Indonesia untuk aqiqah & umroh</p>
+    </div>
+    <div class="testimoni-grid">
+        <div class="testi-card"><i class="fas fa-quote-left" style="color:#C5934C; font-size:28px;"></i><p>“Paket A aqiqah anak kami enak banget, gulainya kental, sate empuk. Tamu sampe nambah nasi! Makasih Central Aqiqah.”</p><b>— Ibu Rina, Jakarta</b></div>
+        <div class="testi-card"><i class="fas fa-quote-left" style="color:#C5934C; font-size:28px;"></i><p>“Alhamdulillah umroh Juni kemarin lancar, hotel enak, rombongan kecil. Travelnya fast response. InshaAllah repeat order.”</p><b>— Pak Ahmad & keluarga</b></div>
+        <div class="testi-card"><i class="fas fa-quote-left" style="color:#C5934C; font-size:28px;"></i><p>“Pilihan paket lengkap, harga transparan. Saya ambil paket C aqiqah buat acara besar, puas banget pelayanannya.”</p><b>— Bapak Hendro, Bandung</b></div>
+    </div>
+</div>
+
+<!-- CTA Hubungi Kami -->
+<div class="container">
+    <div class="cta-section">
+        <h3>📞 Butuh Info Lebih Detail?</h3>
+        <p>Hubungi kami langsung via WhatsApp untuk konsultasi paket aqiqah & jadwal umroh. Tim kami siap membantu 24 jam.</p>
+        <button class="btn-primary" id="directWABtn" style="background: #25D366; margin-top: 15px;"><i class="fab fa-whatsapp"></i> Chat WhatsApp Sekarang</button>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="kontak">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col"><h4>Central Aqiqah</h4><p>Layanan Aqiqah & Umroh profesional, halal, amanah. Melayani Kp. Dangdang, Kab Tangerang & seluruh Indonesia.</p><div class="social-icons"><i class="fab fa-instagram"></i><i class="fab fa-facebook"></i><i class="fab fa-youtube"></i></div></div>
+            <div class="footer-col"><h4>Kontak Kami</h4><p><i class="fas fa-phone-alt"></i> +62 838-9130-3037</p><p><i class="fab fa-whatsapp"></i> WA: 083891303037</p><p><i class="fas fa-envelope"></i> info@centralaqiqah.com</p></div>
+            <div class="footer-col" id="alamat"><h4>📍 Alamat Kantor</h4><p><strong>Kp. Dangdang, Kab Tangerang</strong></p><p>Jam operasional: 09.00 - 20.00 WIB</p></div>
+        </div>
+        <div style="text-align: center; margin-top: 48px; border-top: 1px solid #3F5A4E; padding-top: 24px;">© 2025 Central Aqiqah - Kp. Dangdang, Kab Tangerang. All rights reserved.</div>
+    </div>
+</footer>
+
+<script>
+    function sendToWhatsApp(message) {
+        let phone = "6283891303037";
+        let url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+        window.open(url, '_blank');
+    }
+
+    // ========== MENU MOBILE FLEKSIBEL (BUKA/TUTUP) ==========
+    const hamburger = document.getElementById('hamburgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const overlay = document.getElementById('menuOverlay');
+
+    function openMenu() {
+        mobileMenu.classList.add('open');
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu() {
+        mobileMenu.classList.remove('open');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    // Toggle: buka jika tertutup, tutup jika terbuka (FLEKSIBEL)
+    if (hamburger) {
+        hamburger.addEventListener('click', function() {
+            if (mobileMenu.classList.contains('open')) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
+        });
+    }
+
+    // Tutup menu saat klik overlay
+    if (overlay) {
+        overlay.addEventListener('click', closeMenu);
+    }
+
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        closeMenu();
+    }
+
+    // Tombol order paket aqiqah
+    document.querySelectorAll('.btn-order').forEach(btn => {
+        btn.addEventListener('click', () => sendToWhatsApp(`Assalamualaikum, saya tertarik dengan ${btn.getAttribute('data-paket')} dari Central Aqiqah. Mohon info lebih detail.`));
+    });
+
+    // Tombol jadwal umroh
+    document.querySelectorAll('.btn-schedule').forEach(btn => {
+        btn.addEventListener('click', () => sendToWhatsApp(`Halo, saya ingin daftar Umroh untuk jadwal: ${btn.getAttribute('data-jadwal')} bersama Central Aqiqah. Mohon info syarat pendaftaran.`));
+    });
+
+    // Tombol konsultasi dan lainnya
+    const consultBtn = document.getElementById('consultBtn');
+    const ctaAqiqah = document.getElementById('ctaAqiqah');
+    const ctaUmroh = document.getElementById('ctaUmroh');
+    const directWABtn = document.getElementById('directWABtn');
+
+    if (consultBtn) consultBtn.addEventListener('click', () => sendToWhatsApp("Halo, saya ingin konsultasi gratis terkait paket Aqiqah & Umroh dari Central Aqiqah."));
+    if (ctaAqiqah) ctaAqiqah.addEventListener('click', () => sendToWhatsApp("Saya ingin lihat detail paket Aqiqah (A,B,C) dan menu lengkapnya dari Central Aqiqah."));
+    if (ctaUmroh) ctaUmroh.addEventListener('click', () => sendToWhatsApp("Saya ingin cek jadwal keberangkatan umroh terbaru dan promo dari Central Aqiqah."));
+    if (directWABtn) directWABtn.addEventListener('click', () => sendToWhatsApp("Assalamualaikum, saya butuh informasi pemesanan aqiqah/umroh dari Central Aqiqah."));
+
+    // Smooth scroll untuk anchor link desktop
+    document.querySelectorAll('.nav-links a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href && href !== "#") {
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
